@@ -13,6 +13,7 @@ const routes = {
   '/rok-et': 'pages/roket/rok-et.html',
   '/abra': 'pages/oyun/abra.html',
   '/frc': 'pages/frc/frc.html',
+  '/fangtooth': 'pages/sualti/fangtooth.html',
   '/galeri': 'pages/galeri/galeri.html'
 };
 

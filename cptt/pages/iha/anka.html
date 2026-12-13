@@ -5,60 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ANKA Takımı - İHA Kulübü</title>
   <link rel="icon" type="image/png" href="../../cptt.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
   <style>
     :root {
-      --accent: #f30406;
-      --primary: #050202;
-      --primary-rgb: 5, 2, 2;
-      --accent-rgb: 243, 4, 6;
+      --accent: #E11D24;
+      --primary: #0B0B0D;
+      --primary-deep: #050506;
+      --primary-rgb: 11, 11, 13;
+      --accent-rgb: 225, 29, 36;
     }
 
-    body { color: var(--primary); background: #fff; }
+    body { color: var(--primary); background: #F5F4F0; }
 
-    .section-dark { background: linear-gradient(135deg, #050202, #1a0000); }
+    .section-dark { background: var(--primary); }
     .section-dark .section-header h2 { color: #fff; }
     .section-dark .section-header p { color: rgba(255,255,255,0.7); }
     .section-dark .section-divider { background: var(--accent); }
     .section-dark .sub-team-card,
     .section-dark .area-card,
-    .section-dark .team-card { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); }
+    .section-dark .team-card { background: var(--primary); border-color: rgba(255,255,255,0.14); }
     .section-dark .sub-team-card h3,
     .section-dark .area-card h3,
     .section-dark .team-card h4 { color: #fff; }
     .section-dark .sub-team-card p,
     .section-dark .area-card p,
-    .section-dark .team-card p { color: rgba(255,255,255,0.6); }
+    .section-dark .team-card p { color: rgba(255,255,255,0.68); }
 
-    .area-card:hover .area-icon { background: var(--accent); }
-    .sub-team-icon { background: rgba(243, 4, 6, 0.15); }
+    .area-card:hover .area-icon { border-color: var(--accent); }
+    .sub-team-icon { background: transparent; border-color: rgba(225, 29, 36, 0.35); }
+    .timeline-arrow { border-color: rgba(11, 11, 13, 0.25); color: var(--primary); }
     .timeline-arrow:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary { color: #fff; }
 
-    .join-section { background: #fff; }
+    .join-section { background: #F5F4F0; }
     .join-section h2 { color: var(--primary); }
     .join-section h2 span { color: var(--accent); }
-    .join-section p { color: rgba(5,2,2,0.7); }
-    .join-section .join-card { background: rgba(5,2,2,0.04); border-color: rgba(5,2,2,0.12); }
+    .join-section > .container > p { color: rgba(11,11,13,0.72); }
+    .join-section .join-card { background: #FFFFFF; }
     .join-section .join-card h3 { color: var(--primary); }
-    .join-section .join-card p { color: rgba(5,2,2,0.6); }
+    .join-section .join-card p { color: rgba(11,11,13,0.7); }
 
-    .footer { background: #0a0101; }
-    .footer-links a { color: rgba(255,255,255,0.6); }
+    .footer { background: var(--primary-deep); }
+    .footer-links a { color: rgba(255,255,255,0.68); }
     .footer-links a:hover { color: var(--accent); }
-    #achievements .timeline-card { background: rgba(5, 2, 2, 0.04); border-color: rgba(5, 2, 2, 0.12); }
+    #achievements .timeline-card { background: #FFFFFF; border-color: rgba(11, 11, 13, 0.14); }
     #achievements .timeline-body h4 { color: var(--primary); }
-    #achievements .timeline-body p { color: rgba(5, 2, 2, 0.6); }
+    #achievements .timeline-body p { color: rgba(11, 11, 13, 0.7); }
 
-    #about .about-card { background: rgba(5, 2, 2, 0.04); border-color: rgba(5, 2, 2, 0.12); }
+    #about .about-card { background: #FFFFFF; border-color: rgba(11, 11, 13, 0.14); }
     #about .about-card h3 { color: var(--primary); }
 
-    #projects .project-card { background: rgba(5, 2, 2, 0.04); border-color: rgba(5, 2, 2, 0.12); }
+    #projects .project-card { background: #FFFFFF; border-color: rgba(11, 11, 13, 0.14); }
     #projects .project-card h3 { color: var(--primary); }
-    #projects .project-card p { color: rgba(5, 2, 2, 0.6); }
-    .timeline-badge { text-align: center; display: block; }
+    #projects .project-card p { color: rgba(11, 11, 13, 0.7); }
+    .timeline-badge { text-align: center; display: flex; justify-content: center; align-items: center; }
     .timeline-badge img { display: block; margin: 0 auto; width: 48px; height: 48px; object-fit: contain; }
   </style>
 </head>
@@ -252,23 +252,23 @@
       </div>
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;max-width:1000px;margin:0 auto;">
         <div class="sub-team-card fade-in">
-          <div class="sub-team-icon">🔧</div>
+          <div class="sub-team-icon">01</div>
           <h3>Mekanik</h3>
         </div>
         <div class="sub-team-card fade-in">
-          <div class="sub-team-icon">🎮</div>
+          <div class="sub-team-icon">02</div>
           <h3>Pilotaj</h3>
         </div>
         <div class="sub-team-card fade-in">
-          <div class="sub-team-icon">⚡</div>
+          <div class="sub-team-icon">03</div>
           <h3>Aviyonik</h3>
         </div>
         <div class="sub-team-card fade-in">
-          <div class="sub-team-icon">📱</div>
+          <div class="sub-team-icon">04</div>
           <h3>Sosyal Medya</h3>
         </div>
         <div class="sub-team-card fade-in">
-          <div class="sub-team-icon">💰</div>
+          <div class="sub-team-icon">05</div>
           <h3>Finans</h3>
         </div>
       </div>
@@ -336,17 +336,17 @@
       <p>İHA'ya meraklı, öğrenmeye ve üretmeye hevesli herkesi aramızda görmekten mutluluk duyarız.</p>
       <div class="join-grid">
         <div class="join-card">
-          <div class="join-card-icon">📢</div>
+          <div class="join-card-icon">01</div>
           <h3>Duyuru</h3>
           <p>Üyelerimiz tarafından okulda ve sosyal medyada yapılan duyurularla çalışmalarımız hakkında bilgi alabilirsin.</p>
         </div>
         <div class="join-card">
-          <div class="join-card-icon">🤝</div>
+          <div class="join-card-icon">02</div>
           <h3>Tanışma</h3>
           <p>Takım üyelerimizle iletişime geçerek tanışabilir ve üye olarak aramıza katılabilirsin.</p>
         </div>
         <div class="join-card">
-          <div class="join-card-icon">📚</div>
+          <div class="join-card-icon">03</div>
           <h3>Eğitim</h3>
           <p>Seçtiğin departmana göre verilen eğitimler sayesinde alanında bilgi sahibi olabilir ve projelerimizi geliştirme aşamasına dahil olabilirsin.</p>
         </div>

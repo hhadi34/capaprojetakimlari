@@ -5,71 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Darülmu-AI-limin - Yapay Zeka Kulübü</title>
   <link rel="icon" type="image/png" href="../../cptt.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
   <style>
     :root {
-      --accent: #622c63;
-      --primary: #9b869d;
-      --primary-rgb: 155, 134, 157;
-      --accent-rgb: 98, 44, 99;
+      --accent: #B97ED4;
+      --primary: #220E24;
+      --primary-deep: #150817;
+      --primary-rgb: 34, 14, 36;
+      --accent-rgb: 185, 126, 212;
     }
 
-    body { color: var(--primary); background: #fff; }
+    body { color: #0B1426; background: #F5F4F0; }
 
-    .navbar { background: #3a1a3b; }
+    .navbar { background: var(--primary); }
     .navbar .logo span { color: #fff; }
-    .nav-links a { color: rgba(255,255,255,0.7); }
+    .nav-links a { color: rgba(255,255,255,0.72); }
     .nav-links a:hover { color: #fff; }
-    .hero { background: linear-gradient(135deg, #3a1a3b 0%, #1a0e1b 100%); }
+    .hero { background: var(--primary); }
 
-    .section-dark { background: linear-gradient(135deg, #3a1a3b, #622c63); }
+    .section-dark { background: var(--primary); }
     .section-dark .section-header h2 { color: #fff; }
-    .section-dark .section-header p { color: rgba(255,255,255,0.7); }
+    .section-dark .section-header p { color: rgba(255,255,255,0.72); }
     .section-dark .section-divider { background: var(--accent); }
     .section-dark .sub-team-card,
     .section-dark .area-card,
-    .section-dark .team-card { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); }
+    .section-dark .team-card { background: var(--primary); border-color: rgba(255,255,255,0.14); }
     .section-dark .sub-team-card h3,
     .section-dark .area-card h3,
     .section-dark .team-card h4 { color: #fff; }
     .section-dark .sub-team-card p,
     .section-dark .area-card p,
-    .section-dark .team-card p { color: rgba(255,255,255,0.6); }
+    .section-dark .team-card p { color: rgba(255,255,255,0.68); }
 
-    .area-card:hover .area-icon { background: var(--primary); }
-    .sub-team-icon { background: rgba(98, 44, 99, 0.15); }
-    .timeline-arrow:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .area-card:hover .area-icon { border-color: var(--accent); }
+    .sub-team-icon { background: transparent; border-color: rgba(185, 126, 212, 0.35); }
+    .timeline-arrow { border-color: rgba(34, 14, 36, 0.25); color: #622C63; }
+    .timeline-arrow:hover { background: #622C63; color: #fff; border-color: #622C63; }
+    .btn-primary { color: #150817; }
 
-    .join-section { background: #3a1a3b; }
+    .join-section { background: var(--primary); }
     .join-section h2 { color: #fff; }
     .join-section h2 span { color: var(--accent); }
-    .join-section p { color: rgba(255,255,255,0.7); }
-    .join-section .join-card { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); }
+    .join-section > .container > p { color: rgba(255,255,255,0.72); }
+    .join-section .join-grid { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.14); }
+    .join-section .join-card { background: var(--primary); }
     .join-section .join-card h3 { color: #fff; }
-    .join-section .join-card p { color: rgba(255,255,255,0.6); }
+    .join-section .join-card p { color: rgba(255,255,255,0.68); }
 
-    .footer { background: #1a0e1b; }
-    .footer-links a { color: rgba(255,255,255,0.6); }
+    .footer { background: var(--primary-deep); }
+    .footer-links a { color: rgba(255,255,255,0.68); }
     .footer-links a:hover { color: var(--accent); }
-    #achievements .timeline-card { background: rgba(98, 44, 99, 0.06); border-color: rgba(98, 44, 99, 0.15); }
-    #achievements .timeline-body h4 { color: var(--primary); }
-    #achievements .timeline-body p { color: rgba(155, 134, 157, 0.7); }
+    #achievements .timeline-card { background: #FFFFFF; border-color: rgba(34, 14, 36, 0.16); }
+    #achievements .timeline-year { color: #622C63; }
+    #achievements .timeline-body h4 { color: #220E24; }
+    #achievements .timeline-body p { color: rgba(11, 20, 38, 0.72); }
 
-    #about .about-card { background: rgba(98, 44, 99, 0.06); border-color: rgba(98, 44, 99, 0.15); }
-    #about .about-card h3 { color: var(--primary); }
+    #about .about-card { background: #FFFFFF; border-color: rgba(34, 14, 36, 0.16); }
+    #about .about-card h3 { color: #622C63; }
 
-    #projects .project-card { background: rgba(98, 44, 99, 0.04); border-color: rgba(98, 44, 99, 0.12); }
-    #projects .project-card h3 { color: var(--accent); }
-    #projects .project-card p { color: rgba(155, 134, 157, 0.7); }
+    #projects .project-card { background: #FFFFFF; border-color: rgba(34, 14, 36, 0.16); }
+    #projects .project-card h3 { color: #622C63; }
+    #projects .project-card p { color: rgba(11, 20, 38, 0.72); }
 
-    .section:not(.section-dark) .section-header h2 { color: var(--accent); }
-    .section:not(.section-dark) .section-header p { color: rgba(98, 44, 99, 0.7); }
-    #about .about-card h3 { color: var(--accent); }
-    #achievements .timeline-body h4 { color: var(--accent); }
-    .timeline-badge { text-align: center; display: block; }
+    .section:not(.section-dark) .section-header h2 { color: #220E24; }
+    .section:not(.section-dark) .section-header h2 span { color: #622C63; }
+    .section:not(.section-dark) .section-divider { background: #622C63; }
+    .section:not(.section-dark) .section-header p { color: rgba(11, 20, 38, 0.72); }
+    .timeline-badge { text-align: center; display: flex; justify-content: center; align-items: center; }
     .timeline-badge img { display: block; margin: 0 auto; width: 48px; height: 48px; object-fit: contain; }
   </style>
 </head>
@@ -271,17 +273,17 @@
         <p>Birlikte öğrenen, birlikte üreten takım arkadaşlarımız.</p>
       </div>
       <div class="team-grid">
-        <div class="team-card fade-in" style="background:rgba(98,44,99,0.1);border-color:rgba(98,44,99,0.25);">
-          <div class="team-avatar" style="background:rgba(192,132,211,0.15);">🚀</div>
+        <div class="team-card fade-in">
+          <div class="team-avatar">01</div>
           <h4 style="color:#fff;font-size:1.1rem;">CapaTech Takımı</h4>
           <p style="color:#fff;font-weight:700;font-size:1.3rem;">6 Kişi</p>
-          <p style="color:rgba(255,255,255,0.5);">AI projeleri ve yarışma hazırlıkları</p>
+          <p style="color:rgba(255,255,255,0.62);">AI projeleri ve yarışma hazırlıkları</p>
         </div>
-        <div class="team-card fade-in" style="background:rgba(155,134,157,0.1);border-color:rgba(155,134,157,0.25);">
-          <div class="team-avatar" style="background:rgba(192,132,211,0.15);">🧠</div>
+        <div class="team-card fade-in">
+          <div class="team-avatar">02</div>
           <h4 style="color:#fff;font-size:1.1rem;">Darülmu-AI-limin</h4>
           <p style="color:#fff;font-weight:700;font-size:1.3rem;">6 Kişi</p>
-          <p style="color:rgba(255,255,255,0.5);">AI projeleri ve yarışma hazırlıkları</p>
+          <p style="color:rgba(255,255,255,0.62);">AI projeleri ve yarışma hazırlıkları</p>
         </div>
       </div>
     </div>
@@ -348,17 +350,17 @@
       <p>Yapay zekaya meraklı, öğrenmeye ve üretmeye hevesli herkesi aramızda görmekten mutluluk duyarız.</p>
       <div class="join-grid">
         <div class="join-card">
-          <div class="join-card-icon">📢</div>
+          <div class="join-card-icon">01</div>
           <h3>Tanıtım</h3>
           <p>Okulda düzenlenen tanıtım etkinliklerine katılarak kulübümüzü yakından tanıyabilirsin.</p>
         </div>
         <div class="join-card">
-          <div class="join-card-icon">🤝</div>
+          <div class="join-card-icon">02</div>
           <h3>Tanıtım</h3>
           <p>Takım üyelerimizle birebir görüşerek projelerimiz ve çalışma düzenimiz hakkında bilgi alabilirsin.</p>
         </div>
         <div class="join-card">
-          <div class="join-card-icon">📚</div>
+          <div class="join-card-icon">03</div>
           <h3>Eğitim</h3>
           <p>Kulübümüzün düzenlediği eğitim programlarına katılarak yapay zeka alanında kendini geliştirebilirsin.</p>
         </div>

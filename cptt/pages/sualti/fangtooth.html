@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FANGTOOTH Takımı - İnsansız Sualtı Aracı Takımı</title>
+  <link rel="icon" type="image/png" href="../../cptt.png">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    :root {
+      --primary: #0349a7;
+      --primary-deep: #02357D;
+      --accent: #84d4cd;
+      --primary-rgb: 3, 73, 167;
+      --accent-rgb: 132, 212, 205;
+    }
+
+    body { color: #0B1426; background: #F5F4F0; }
+
+    .section-dark { background: var(--primary); }
+    .section-dark .section-header h2 { color: #fff; }
+    .section-dark .section-header p { color: rgba(255,255,255,0.72); }
+    .section-dark .section-divider { background: var(--accent); }
+    .section-dark .sub-team-card,
+    .section-dark .area-card,
+    .section-dark .team-card { background: var(--primary); border-color: rgba(255,255,255,0.14); }
+    .section-dark .sub-team-card h3,
+    .section-dark .area-card h3,
+    .section-dark .team-card h4 { color: #fff; }
+    .section-dark .sub-team-card p,
+    .section-dark .area-card p,
+    .section-dark .team-card p { color: rgba(255,255,255,0.68); }
+
+    .area-card:hover .area-icon { border-color: var(--accent); }
+    .sub-team-icon { background: transparent; border-color: rgba(132, 212, 205, 0.3); }
+    .timeline-arrow { border-color: rgba(3, 73, 167, 0.28); color: var(--primary); }
+    .timeline-arrow:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary { background: var(--accent); color: #02357D; border-color: var(--accent); }
+
+    .join-section { background: #F5F4F0; }
+    .join-section h2 { color: var(--primary); }
+    .join-section h2 span { color: #02357D; }
+    .join-section > .container > p { color: rgba(11, 20, 38, 0.72); }
+    .join-section .join-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .join-section .join-card { background: #FFFFFF; }
+    .join-section .join-card h3 { color: var(--primary); }
+    .join-section .join-card p { color: rgba(11, 20, 38, 0.7); }
+    .join-section .join-card-icon { color: var(--primary); }
+
+    .footer { background: var(--primary-deep); }
+    .footer-links a { color: rgba(255,255,255,0.72); }
+    .footer-links a:hover { color: var(--accent); }
+
+    #achievements .timeline-card { background: #FFFFFF; border-color: rgba(3, 73, 167, 0.16); }
+    #achievements .timeline-year { color: var(--primary); }
+    #achievements .timeline-body h4 { color: var(--primary); }
+    #achievements .timeline-body p { color: rgba(11, 20, 38, 0.7); }
+
+    #about .about-card { background: #FFFFFF; border-color: rgba(3, 73, 167, 0.16); }
+    #about .about-card h3 { color: var(--primary); }
+
+    #projects .project-card { background: #FFFFFF; border-color: rgba(3, 73, 167, 0.16); }
+    #projects .project-card h3 { color: var(--primary); }
+    #projects .project-card p { color: rgba(11, 20, 38, 0.7); }
+
+    .timeline-badge { text-align: center; display: flex; justify-content: center; align-items: center; min-height: 40px; }
+    .timeline-badge img { display: block; margin: 0 auto; width: 48px; height: 48px; object-fit: contain; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <a href="../../index.html"><img src="../../cptt.png" alt="ÇPTT Logo" style="height:36px;width:auto;border-radius:6px;"></a>
+        <span style="color:rgba(251,250,250,0.3);font-size:1.2rem;">|</span>
+        <img src="../../fangtooth-Photoroom.png" alt="FANGTOOTH Takımı" style="height:36px;width:auto;border-radius:6px;">
+        <span>"FANGTOOTH Takımı" &mdash; <span style="color:var(--accent);">İnsansız Sualtı Aracı Takımı</span></span>
+      </div>
+      <button class="nav-toggle" aria-label="Menü">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#about">Hakkımızda</a></li>
+        <li><a href="#areas">Yarışmalar</a></li>
+        <li><a href="#projects">Projeler</a></li>
+        <li><a href="#team">Ekibimiz</a></li>
+        <li><a href="#achievements">Başarılarımız</a></li>
+        <li><a href="#sponsors">Sponsorlar</a></li>
+        <li><a href="#join">Katıl</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-bg-art">
+      <svg viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="250" cy="190" r="36" stroke="#84d4cd" stroke-width="1.2" opacity="0.14"/>
+        <circle cx="250" cy="190" r="82" stroke="#84d4cd" stroke-width="1" opacity="0.11"/>
+        <circle cx="250" cy="190" r="136" stroke="#84d4cd" stroke-width="1" opacity="0.08"/>
+        <circle cx="250" cy="190" r="190" stroke="#84d4cd" stroke-width="0.8" opacity="0.06"/>
+        <path d="M20 290 Q 135 260, 250 290 T 480 290" stroke="#84d4cd" stroke-width="1.2" opacity="0.12" fill="none"/>
+        <path d="M20 320 Q 135 290, 250 320 T 480 320" stroke="#84d4cd" stroke-width="1" opacity="0.09" fill="none"/>
+        <path d="M20 350 Q 135 320, 250 350 T 480 350" stroke="#84d4cd" stroke-width="0.8" opacity="0.06" fill="none"/>
+        <circle cx="250" cy="190" r="3.5" fill="#84d4cd" opacity="0.2"/>
+      </svg>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">Çapa Fen Lisesi</div>
+        <h1><span class="highlight">"FANGTOOTH Takımı"</span></h1>
+        <div class="hero-subtitle">İnsansız Sualtı Aracı Takımı</div>
+        <p>İnsansız sualtı aracı tasarlıyoruz, üretiyoruz, geliştiriyoruz ve yüzdürüyoruz. Yüksek hedefleri olan, ekipçe bir şeyler başarmak isteyen Çapalıları ekibimize bekliyoruz.</p>
+        <div class="hero-buttons">
+          <a href="#about" class="btn btn-primary">Keşfet</a>
+          <a href="#join" class="btn btn-outline">Bize Katıl</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-logo">
+          <img src="../../fangtooth-Photoroom.png" alt="FANGTOOTH Takımı Logo">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Biz <span>Kimiz?</span></h2>
+        <div class="section-divider"></div>
+        <p>Biz, 2022-23 yılında Çapa Fen Lisesinde 3 arkadaş tarafından kurulan, ROV üreten, gözü daima yükseklerde olan FangTooth sualtı takımıyız. Amacımız kendi tasarımımız ve yazılımımız ile başarı kazanmak ve sualtı geleneğini gelecek nesillere aktarmaktır.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card fade-in">
+          <h3>Vizyonumuz</h3>
+          <p>Sadece teoride kalmayan, bunları gerçeğe dönüştüren; sadece lafla, hayalle kalmayıp harekete geçen bir takım olmaktır.</p>
+        </div>
+        <div class="about-card fade-in">
+          <h3>Misyonumuz</h3>
+          <p>Sualtı sistemleri alanında bilmediklerimizi öğrenmek, bildiklerimizi geliştirmek ve geliştirdiklerimizi uygulamaktır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Yarışmalar -->
+  <section class="section section-dark" id="areas">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Yarışmalar</h2>
+        <div class="section-divider"></div>
+        <p>Ulusal ve uluslararası insansız sualtı sistemleri yarışmalarında okulumuzu temsil ediyoruz.</p>
+      </div>
+      <div class="areas-grid">
+        <div class="area-card fade-in">
+          <div class="area-icon"><img src="../../robot-logo.png" alt="MEB Robot"></div>
+          <h3>Uluslararası MEB Robot Yarışması</h3>
+          <p>SAR Kategorisi</p>
+        </div>
+        <div class="area-card fade-in">
+          <div class="area-icon"><img src="../../Teknofest_logo.png" alt="TEKNOFEST"></div>
+          <h3>TEKNOFEST Mavi Vatan</h3>
+          <p>İnsansız Sualtı Sistemleri Yarışması</p>
+        </div>
+        <div class="area-card fade-in">
+          <div class="area-icon"><img src="../../norway.jpeg" alt="Norway TAC Challenge"></div>
+          <h3>Norway TAC Challenge</h3>
+          <p>Uluslararası Otonom Sualtı Yarışması</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Projelerimiz</h2>
+        <div class="section-divider"></div>
+        <p>Geliştirdiğimiz insansız sualtı aracı projemiz.</p>
+      </div>
+      <div class="projects-grid" style="max-width:440px;margin:0 auto;">
+        <div class="project-card fade-in" data-modal="modal-sualti-1">
+          <div class="project-image"><img src="../../ANA-CORTUTA.jpeg" alt="ANA-CORNUTA"></div>
+          <div class="project-info">
+            <span class="tag">ROV · İnsansız Sualtı Aracı</span>
+            <h3>ANA-CORNUTA</h3>
+            <p>Takımımızın adı olan Fangtooth isimli balığın bilimsel adını taşıyan araç, havuzda gerçekleşen yarışmalara katılmak için tasarlandı. Hem manuel hem de otonom olarak kontrol edilebilmektedir.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Modals -->
+  <div class="project-modal-overlay" id="modal-sualti-1">
+    <div class="project-modal">
+      <button class="project-modal-close">&times;</button>
+      <img class="project-modal-img" src="../../ANA-CORTUTA.jpeg" alt="ANA-CORNUTA">
+      <div class="project-modal-body">
+        <span class="tag">ROV · İnsansız Sualtı Aracı</span>
+        <h2>ANA-CORNUTA</h2>
+        <p>Takımımızın adı olan Fangtooth isimli balığın bilimsel adını taşıyan ANA-CORNUTA, havuzda gerçekleşen ulusal ve uluslararası yarışmalara katılmak için tasarlandı.</p>
+        <p>Hem manuel hem de otonom olarak kontrol edilebilmektedir.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ekibimiz -->
+  <section class="section section-dark" id="team">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Ekibimiz</h2>
+        <div class="section-divider"></div>
+        <p>Dört ana branşta çalışarak aracımızı üretiyoruz.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;max-width:1000px;margin:0 auto;">
+        <div class="sub-team-card fade-in">
+          <div class="sub-team-icon">01</div>
+          <h3>Mekanik</h3>
+        </div>
+        <div class="sub-team-card fade-in">
+          <div class="sub-team-icon">02</div>
+          <h3>Yazılım</h3>
+        </div>
+        <div class="sub-team-card fade-in">
+          <div class="sub-team-icon">03</div>
+          <h3>Elektronik</h3>
+        </div>
+        <div class="sub-team-card fade-in">
+          <div class="sub-team-icon">04</div>
+          <h3>Finans</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="section" id="achievements">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Başarılarımız</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="timeline-wrapper fade-in">
+        <button class="timeline-arrow timeline-arrow--left" aria-label="Geri">◀</button>
+        <div class="timeline-scroll">
+          <div class="timeline-card">
+            <div class="timeline-year">2.</div>
+            <div class="timeline-badge"><img src="../../robot-logo.png" alt="MEB Robot" style="width:36px;height:36px;object-fit:contain;"></div>
+            <div class="timeline-body">
+              <h4>Uluslararası MEB Robot Yarışması</h4>
+              <p>SAR Kategorisi<br>İkincilik</p>
+            </div>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-badge"><img src="../../norway.jpeg" alt="Norway TAC Challenge" style="width:36px;height:36px;object-fit:contain;"></div>
+            <div class="timeline-body">
+              <h4>TAC Challenge 2024</h4>
+              <p>Norway TAC Challenge<br>Finalist</p>
+            </div>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-badge"><img src="../../Teknofest_logo.png" alt="TEKNOFEST" style="width:36px;height:36px;object-fit:contain;"></div>
+            <div class="timeline-body">
+              <h4>TEKNOFEST 2024</h4>
+              <p>KTR Başarılı</p>
+            </div>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-year">2023</div>
+            <div class="timeline-badge"><img src="../../Teknofest_logo.png" alt="TEKNOFEST" style="width:36px;height:36px;object-fit:contain;"></div>
+            <div class="timeline-body">
+              <h4>TEKNOFEST 2023</h4>
+              <p>ÖTR Başarılı</p>
+            </div>
+          </div>
+        </div>
+        <button class="timeline-arrow timeline-arrow--right" aria-label="İleri">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsors -->
+  <section class="section section-dark" id="sponsors">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Sponsorlar</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div style="text-align:center;padding:60px 0;">
+        <h3 style="color:var(--light);font-size:1.5rem;margin-bottom:8px;">Yapım Aşamasındadır</h3>
+        <p style="color:rgba(var(--light-rgb),0.6);">Bilgiler güncellenince burada yer alacak.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section class="join-section" id="join">
+    <div class="container">
+      <h2>Sen de <span>katıl</span></h2>
+      <p>Bizimle çalışmak isteyen hedefleri yüksek Çapalılar ile çalışmaktan memnuniyet duyarız.</p>
+      <div class="join-grid">
+        <div class="join-card">
+          <div class="join-card-icon">01</div>
+          <h3>Tanıtım</h3>
+          <p>Okulumuzda düzenlenen tanıtım etkinlikleriyle takım hakkında bilgi sahibi olabilirsin.</p>
+        </div>
+        <div class="join-card">
+          <div class="join-card-icon">02</div>
+          <h3>Başvuru</h3>
+          <p>Takım kaptanlarıyla konuşarak başvuru yapabilirsin.</p>
+        </div>
+        <div class="join-card">
+          <div class="join-card-icon">03</div>
+          <h3>Ön Eğitim ve Mülakat</h3>
+          <p>Ön eğitimde öğrendiklerinle mülakata çalışabilir ve kazanırsan takıma katılmış olursun.</p>
+        </div>
+        <div class="join-card">
+          <div class="join-card-icon">04</div>
+          <h3>Eğitim ve Çalışma</h3>
+          <p>Düzenlediğimiz etkinlikler ile öğrenebilir ve beraber çalışabiliriz. Bu süreçte herkes bir nevi eğitim içerisinde olur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <span style="font-size:0.85rem;font-weight:600;">"FANGTOOTH Takımı" &mdash; İnsansız Sualtı Aracı Takımı</span>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com/fangtooth_sualti/" target="_blank"><img src="../../Instagram_logo_2022.svg" alt="Instagram" style="width:20px;height:20px;border-radius:4px;margin-right:8px;">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/fangtooth-tak%C4%B1m%C4%B1/?originalSubdomain=tr" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;border-radius:4px;margin-right:8px;flex-shrink:0;"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path d="M7.5 9.5H5v9h2.5v-9zm-1.25-4a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM19 13.1c0-2.55-1.36-3.74-3.18-3.74-1.46 0-2.12.8-2.49 1.37V9.5H10.9c.03.75 0 9 0 9h2.43v-5.03c0-.27.02-.54.1-.73.22-.54.71-1.1 1.54-1.1 1.09 0 1.53.83 1.53 2.05V18.5H19v-5.4z" fill="#fff"/></svg>LinkedIn</a></li>
+          <li><a href="mailto:fangtoothsualti@gmail.com"><img src="../../Gmail_icon_(2026).svg.webp" alt="Mail" style="width:20px;height:20px;border-radius:4px;margin-right:8px;">Mail</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Çapa Proje Takımları Topluluğu &mdash; İnsansız Sualtı Aracı Takımı</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const navToggle = document.querySelector('.nav-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      navToggle?.addEventListener('click', () => navLinks.classList.toggle('active'));
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => navLinks.classList.remove('active'));
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+      document.querySelectorAll('.timeline-wrapper').forEach(wrapper => {
+        const scroll = wrapper.querySelector('.timeline-scroll');
+        const leftBtn = wrapper.querySelector('.timeline-arrow--left');
+        const rightBtn = wrapper.querySelector('.timeline-arrow--right');
+        leftBtn?.addEventListener('click', () => scroll.scrollBy({ left: -260, behavior: 'smooth' }));
+        rightBtn?.addEventListener('click', () => scroll.scrollBy({ left: 260, behavior: 'smooth' }));
+      });
+
+      // Project modal
+      document.querySelectorAll('.project-card[data-modal]').forEach(card => {
+        card.addEventListener('click', () => {
+          const overlay = document.getElementById(card.getAttribute('data-modal'));
+          if (overlay) overlay.classList.add('active');
+        });
+      });
+      document.querySelectorAll('.project-modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('active'); });
+      });
+      document.querySelectorAll('.project-modal-close').forEach(btn => {
+        btn.addEventListener('click', () => btn.closest('.project-modal-overlay').classList.remove('active'));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') document.querySelectorAll('.project-modal-overlay.active').forEach(o => o.classList.remove('active'));
+      });
+    });
+  </script>
+
+</body>
+</html>

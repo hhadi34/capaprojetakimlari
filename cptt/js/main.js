@@ -1,29 +1,83 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const navbar = document.querySelector('.navbar');
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks = document.querySelector('.nav-links');
 
   // Mobile nav toggle
   navToggle?.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
+    navLinks?.classList.toggle('active');
   });
 
   // Close mobile nav on link click
   document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', () => {
-      navLinks.classList.remove('active');
+      navLinks?.classList.remove('active');
     });
   });
 
-  // Hero entrance — clip reveal plays once on load
+  // Scroll progress rule + navbar scroll state + section scroll-spy
+  let progressBar = null;
+  if (navbar) {
+    progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress';
+    navbar.appendChild(progressBar);
+  }
+
+  const navAnchorLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const spySections = navAnchorLinks
+    .map(link => {
+      const id = link.getAttribute('href').slice(1);
+      const sec = id ? document.getElementById(id) : null;
+      return sec ? { link, sec } : null;
+    })
+    .filter(Boolean);
+
+  let scrollTicking = false;
+  function onScrollUpdate() {
+    scrollTicking = false;
+    const y = window.scrollY || window.pageYOffset;
+
+    if (navbar) {
+      navbar.classList.toggle('scrolled', y > 24);
+    }
+
+    if (progressBar) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (y / maxScroll) * 100)) : 0;
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+    }
+
+    if (spySections.length) {
+      const triggerY = y + 140;
+      let current = null;
+      for (const item of spySections) {
+        if (item.sec.offsetTop <= triggerY) {
+          current = item;
+        }
+      }
+      spySections.forEach(item => {
+        item.link.classList.toggle('active', item === current);
+      });
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(onScrollUpdate);
+    }
+  }, { passive: true });
+  onScrollUpdate();
+
+  // Hero entrance
   window.addEventListener('load', () => {
     document.body.classList.add('is-loaded');
   });
-  // Fallback in case 'load' already fired
   if (document.readyState === 'complete') {
     document.body.classList.add('is-loaded');
   }
 
-  // Role-based scroll reveals: default / slide / clip
+  // Mechanical scroll reveals
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -31,34 +85,33 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
   document.querySelectorAll('.reveal, .reveal-slide, .reveal-clip, .fade-in')
     .forEach(el => revealObserver.observe(el));
 
-  // Fallback: force-reveal everything after 1.5s in case observer doesn't fire
   setTimeout(() => {
     document.querySelectorAll('.reveal, .reveal-slide, .reveal-clip, .fade-in')
       .forEach(el => el.classList.add('visible'));
   }, 1500);
 
-  // Counter animation
+  // Tabular counter animation
   const counters = document.querySelectorAll('.stat-number[data-target]');
   const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const el = entry.target;
-        const target = parseInt(el.dataset.target);
-        animateCounter(el, target);
+        const target = parseInt(el.dataset.target, 10);
+        if (!Number.isNaN(target)) animateCounter(el, target);
         counterObserver.unobserve(el);
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.4 });
 
   counters.forEach(el => counterObserver.observe(el));
 
   function animateCounter(el, target) {
-    const duration = 1100;
+    const duration = 700;
     const start = performance.now();
 
     function update(currentTime) {
@@ -78,11 +131,6 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(update);
   }
 
-  // Smooth reveal stagger for legacy team cards (sub pages)
-  document.querySelectorAll('.team-card').forEach((card, i) => {
-    card.style.transitionDelay = `${i * 0.08}s`;
-  });
-
   // Timeline + Projects scroll arrows (sub pages)
   document.querySelectorAll('.timeline-wrapper').forEach(wrapper => {
     const scroll = wrapper.querySelector('.timeline-scroll') || wrapper.querySelector('.projects-scroll');
@@ -90,15 +138,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const rightBtn = wrapper.querySelector('.timeline-arrow--right');
 
     leftBtn?.addEventListener('click', () => {
-      scroll.scrollBy({ left: -260, behavior: 'smooth' });
+      scroll?.scrollBy({ left: -260, behavior: 'smooth' });
     });
 
     rightBtn?.addEventListener('click', () => {
-      scroll.scrollBy({ left: 260, behavior: 'smooth' });
+      scroll?.scrollBy({ left: 260, behavior: 'smooth' });
     });
   });
 
-  // Project modal — triggers on cards and editorial rows
+  // Project modal
   document.querySelectorAll('[data-modal]').forEach(trigger => {
     trigger.addEventListener('click', () => {
       const modalId = trigger.getAttribute('data-modal');
@@ -117,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.project-modal-close').forEach(btn => {
     btn.addEventListener('click', () => {
-      btn.closest('.project-modal-overlay').classList.remove('active');
+      btn.closest('.project-modal-overlay')?.classList.remove('active');
     });
   });
 
@@ -137,7 +185,7 @@ function openLightbox(el) {
 }
 
 function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('active');
+  document.getElementById('lightbox')?.classList.remove('active');
 }
 
 function shareNews(title, evt) {
@@ -145,13 +193,11 @@ function shareNews(title, evt) {
   const url = window.location.href;
   const shareData = { title: title, text: title + '\n' + url, url: url };
 
-  // 1. Native share (works on mobile with HTTPS)
   if (navigator.share) {
     navigator.share(shareData).catch(function(){});
     return;
   }
 
-  // 2. Clipboard copy
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(function(){
       alert('Bağlantı kopyalandı!');
@@ -165,7 +211,6 @@ function shareNews(title, evt) {
 }
 
 function fallbackShare(url) {
-  // WhatsApp fallback — works everywhere
   const ua = navigator.userAgent.toLowerCase();
   if (ua.includes('android') || ua.includes('iphone') || ua.includes('ipad')) {
     if (confirm('Paylaşmak için WhatsApp açılsın mı?')) {
@@ -173,7 +218,6 @@ function fallbackShare(url) {
       return;
     }
   }
-  // Last resort
   const input = document.createElement('input');
   input.value = url;
   document.body.appendChild(input);
